@@ -1,4 +1,4 @@
-"""Builds the read-only data browser for GitHub Pages: docs/index.html and docs/site_data/<collection>.js, TRAIN units only.
+"""Builds the read-only data browser for GitHub Pages: docs/units.html and docs/site_data/<collection>.js, TRAIN units only.
 For every train unit: the OCR text and the reference of v1.0 (the official one, with the mark ¬ written as -), v1.1 (LLM and rules) and v1.2 (no line breaks, strict hyphens).
 Dev and test units are not written. The three versions must hold the same units in the same order.
   python3 scripts/build_site.py       then, in Settings > Pages, choose branch main and folder /docs"""
@@ -24,7 +24,7 @@ for f in sorted((ROOT / "data/v1.0").glob("*/*/*_train_*.jsonl")):
         units.append({"id": md["document_id"], "date": md.get("date") or "", "ocr": (r.get("ocr_hypothesis") or {}).get("transcription_unit", ""), **{v: per[v][i]["ground_truth"]["transcription_unit"] for v in VERS}})
     (OUT / "site_data" / f"{coll}.js").write_text("window.SITE_DATA=window.SITE_DATA||{};window.SITE_DATA[%s]=%s;\n" % (json.dumps(coll), json.dumps(units, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8")
     index.append({"coll": coll, "n": n, "license": per["v1.0"][0]["document_metadata"].get("primary_dataset_license", "")}); print(coll, n)
-(OUT / "index.html").write_text(PAGE := r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCR post-correction data: training units</title>
+(OUT / "units.html").write_text(PAGE := r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OCR post-correction data: training units</title>
 <style>
 body{font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;margin:0;color:#111;background:#fafafa;display:flex;flex-direction:column;height:100vh}
 header{background:#fff;border-bottom:1px solid #ddd;padding:8px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -38,7 +38,7 @@ header h1{font-size:16px;margin:0}header small{color:#666}select,input{font:14px
 .del{background:#ffd7d7;text-decoration:line-through}.ins{background:#cdeccd}.nl{color:#999}
 .meta{color:#666;font-size:13px;margin-bottom:10px}
 </style></head><body>
-<header><h1>OCR post-correction data: training units</h1><select id="coll"></select><input id="q" placeholder="filter by id or date"><small id="info"></small>
+<header><a href="./">&larr; all pages</a><h1>OCR post-correction data: training units</h1><select id="coll"></select><input id="q" placeholder="filter by id or date"><small id="info"></small>
 <small>Only the <b>train</b> split is shown. OCR text and references of v1.0 (official, with &not; written as -), v1.1 and v1.2; differences from the OCR are marked: <span class="del">in the OCR only</span> <span class="ins">in the reference only</span>. Line breaks are shown as &para;.</small></header>
 <div id="wrap"><div id="list"></div><div id="main"></div></div>
 <script>
@@ -70,4 +70,4 @@ COLLS.forEach(k=>{const o=document.createElement("option");o.value=k.coll;o.text
 $("coll").onchange=()=>load($("coll").value); $("q").oninput=list; load(COLLS[0].coll);
 </script></body></html>
 '''.replace("__INDEX__", json.dumps(index)), encoding="utf-8")
-print("wrote docs/index.html")
+print("wrote docs/units.html")
