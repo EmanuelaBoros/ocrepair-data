@@ -9,13 +9,13 @@ NAME = re.compile(r"^hipe-ocrepair-bench_v[\d.]+_(.+?)_v[\d.]+_train_([a-z]{2})\
 VERS = ["v1.0", "v1.1", "v1.2"]
 rd = lambda p: [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 index = []
-for f in sorted((ROOT / "data/v1.0").glob("*/*/*_train_*.jsonl")):
+for f in sorted((ROOT / "data/real/v1.0").glob("*/*/*_train_*.jsonl")):
     m = NAME.match(f.name)
     if not m: continue
     ds, lang = m.groups(); coll = f"{ds.replace('-combined', '')}-{lang}"
     per = {}
     for v in VERS:
-        g = list((ROOT / f"data/{v}").glob(f"*/{lang}/*_{ds}_*_train_{lang}.jsonl")); assert len(g) == 1, (v, ds, lang, g); per[v] = rd(g[0])
+        g = list((ROOT / f"data/real/{v}").glob(f"*/{lang}/*_{ds}_*_train_{lang}.jsonl")); assert len(g) == 1, (v, ds, lang, g); per[v] = rd(g[0])
     n = len(per["v1.0"]); assert all(len(per[v]) == n for v in VERS), coll
     units = []
     for i in range(n):

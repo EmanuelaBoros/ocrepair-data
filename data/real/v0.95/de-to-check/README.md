@@ -12,7 +12,7 @@ Files as in the archive
 
 ## Benchmark datasets moved here for now
 
-`v1.0/` in this folder holds the German datasets taken out of `data/v1.0`: `dta19` (l0, l1, l2), `impresso-nzz` and
-`impresso-snippets/de`, with the same sub-folders and file names as before. `data/v0.9` is unchanged and still has them.
-`impresso-snippets` en and fr are still in `data/v1.0`.
-To put them back: `git mv data/v0.95/de-to-check/v1.0/<dataset> data/v1.0/<dataset>`.
+`v1.0/` in this folder holds the German datasets taken out of `data/real/v1.0`: `dta19` (l0, l1, l2), `impresso-nzz` and
+`impresso-snippets/de`, with the same sub-folders and file names as before. `data/real/v0.9` is unchanged and still has them.
+`impresso-snippets` en and fr are still in `data/real/v1.0`.
+To put them back: `git mv data/real/v0.95/de-to-check/v1.0/<dataset> data/real/v1.0/<dataset>`.

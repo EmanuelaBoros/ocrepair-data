@@ -1,6 +1,6 @@
 # OCR Post-Correction Data: HIPE-OCRepair-2026 data and its revised versions
 
-This repository takes the data of the [HIPE-OCRepair-2026](https://hipe-eval.github.io/HIPE-OCRepair-2026/) competition and records the modifications made to it in new versions. It is **not** a competition repository: there is no task, submission or leaderboard here. The competition data is kept unchanged in `data/v0.9/`; corrections, additions (such as the data of the ICDAR 2019 post-OCR competition) and the choice of what to keep go into the later versions `data/v0.95/` and `data/v1.0/`. See [Versions in this repository](#versions-in-this-repository).
+This repository takes the data of the [HIPE-OCRepair-2026](https://hipe-eval.github.io/HIPE-OCRepair-2026/) competition and records the modifications made to it in new versions. It is **not** a competition repository: there is no task, submission or leaderboard here. The competition data is kept unchanged in `data/real/v0.9/`; corrections, additions (such as the data of the ICDAR 2019 post-OCR competition) and the choice of what to keep go into the later versions `data/real/v0.95/` and `data/real/v1.0/`. See [Versions in this repository](#versions-in-this-repository).
 
 **Viewer on the web:** once GitHub Pages is on for this repository (Settings, Pages, branch `main`, folder `/ (root)`), the annotation viewer opens at https://emanuelaboros.github.io/ocrepair-data/ (the page is `viewers/index.html`, which reads its data from `viewers/viewer_data/`; your edits stay in your browser).
 
@@ -51,20 +51,20 @@ The release history above describes the **official HIPE-OCRepair-2026 competitio
 
 | Folder | Content |
 |--------|---------|
-| `data/v0.9/` | The official competition data as released (`dta19`, `icdar2017`, `impresso-nzz`, `impresso-snippets`, `overproof`, all languages). **Unchanged.** |
-| `data/v0.95/` | Data held back for now, to be checked later: `de-to-check/` (the German datasets `dta19`, `impresso-nzz` and `impresso-snippets/de`, with reference corrections, plus the ICDAR 2019 German sub-collections that overlap with them) and `other-languages/` (the other ICDAR 2019 languages, see below). |
-| `data/v1.0/` | Current working version, **English and French only**: `icdar2017`, `impresso-snippets`, `overproof` and the added `icdar2019`. In the references of `impresso-snippets` and `overproof` the hyphenation mark `¬` is written as `-`. |
-| `data/v1.1/` | **Newest version.** The same units as `v1.0`, with the references revised by an LLM and rules (no human review yet), English and French only, including `icdar2019`. For training; use `v1.0` or `v0.9` to evaluate against the competition. See [`data/v1.1/README.md`](data/v1.1/README.md). |
+| `data/real/v0.9/` | The official competition data as released (`dta19`, `icdar2017`, `impresso-nzz`, `impresso-snippets`, `overproof`, all languages). **Unchanged.** |
+| `data/real/v0.95/` | Data held back for now, to be checked later: `de-to-check/` (the German datasets `dta19`, `impresso-nzz` and `impresso-snippets/de`, with reference corrections, plus the ICDAR 2019 German sub-collections that overlap with them) and `other-languages/` (the other ICDAR 2019 languages, see below). |
+| `data/real/v1.0/` | Current working version, **English and French only**: `icdar2017`, `impresso-snippets`, `overproof` and the added `icdar2019`. In the references of `impresso-snippets` and `overproof` the hyphenation mark `¬` is written as `-`. |
+| `data/real/v1.1/` | **Newest version.** The same units as `v1.0`, with the references revised by an LLM and rules (no human review yet), English and French only, including `icdar2019`. For training; use `v1.0` or `v0.9` to evaluate against the competition. See [`data/real/v1.1/README.md`](data/real/v1.1/README.md). |
 
 #### ICDAR 2019 post-OCR data
 
-After the competition data, we added the data of the [ICDAR 2019 Competition on Post-OCR Text Correction](https://zenodo.org/record/3515403) (Rigaud, Doucet, Coustaty and Moreux, 2019), converted to the same `jsonl` format, keeping the competition's own train/test split. Its sub-collections come from different sources with different licenses (from CC0 to CC BY-NC-ND). `data/v1.0/icdar2019/` has the English and French parts; see [`data/v1.0/icdar2019/README.md`](data/v1.0/icdar2019/README.md) for sources and licenses, and [`scripts/convert_icdar2019.py`](scripts/convert_icdar2019.py) for the conversion. The other languages are in `data/v0.95/other-languages/icdar2019/`.
+After the competition data, we added the data of the [ICDAR 2019 Competition on Post-OCR Text Correction](https://zenodo.org/record/3515403) (Rigaud, Doucet, Coustaty and Moreux, 2019), converted to the same `jsonl` format, keeping the competition's own train/test split. Its sub-collections come from different sources with different licenses (from CC0 to CC BY-NC-ND). `data/real/v1.0/icdar2019/` has the English and French parts; see [`data/real/v1.0/icdar2019/README.md`](data/real/v1.0/icdar2019/README.md) for sources and licenses, and [`scripts/convert_icdar2019.py`](scripts/convert_icdar2019.py) for the conversion. The other languages are in `data/real/v0.95/other-languages/icdar2019/`.
 
 These additional versions are not official competition releases and have no release tags.
 
 ## 🙏 Sources and credits
 
-The data in `data/v0.9/` is the data of the [HIPE-OCRepair-2026](https://hipe-eval.github.io/HIPE-OCRepair-2026/) competition (see its website for the organisers and the competition report), which in turn is built from the datasets below. The later versions are modifications of it and, for ICDAR 2019, an addition. Please credit the original sources when you use this data; the modifications in `v0.95` and `v1.0` are not made or endorsed by the original authors.
+The data in `data/real/v0.9/` is the data of the [HIPE-OCRepair-2026](https://hipe-eval.github.io/HIPE-OCRepair-2026/) competition (see its website for the organisers and the competition report), which in turn is built from the datasets below. The later versions are modifications of it and, for ICDAR 2019, an addition. Please credit the original sources when you use this data; the modifications in `v0.95` and `v1.0` are not made or endorsed by the original authors.
 
 | Dataset | Original source | License (as recorded in the data files) |
 |---------|-----------------|-----------------------------------------|
@@ -73,7 +73,7 @@ The data in `data/v0.9/` is the data of the [HIPE-OCRepair-2026](https://hipe-ev
 | `impresso-nzz` | [NZZ black-letter ground truth](https://github.com/impresso/NZZ-black-letter-ground-truth/releases/tag/v1.1) ([10.5281/zenodo.3333627](https://doi.org/10.5281/zenodo.3333627)) | CC BY 4.0 |
 | `impresso-snippets` | impresso project | CC BY-NC-SA 4.0 |
 | `overproof` | [Overproof evaluation data](https://overproof.projectcomputing.com/evaluation) | "Very likely public domain, but not explicitly stated in original source." |
-| `icdar2019` | [ICDAR 2019 Competition on Post-OCR Text Correction](https://zenodo.org/record/3515403), Rigaud, Doucet, Coustaty and Moreux | one license per sub-collection, see [`data/v1.0/icdar2019/README.md`](data/v1.0/icdar2019/README.md) |
+| `icdar2019` | [ICDAR 2019 Competition on Post-OCR Text Correction](https://zenodo.org/record/3515403), Rigaud, Doucet, Coustaty and Moreux | one license per sub-collection, see [`data/real/v1.0/icdar2019/README.md`](data/real/v1.0/icdar2019/README.md) |
 
 The competition datasets are also described on Zenodo: [dta19](https://doi.org/10.5281/zenodo.18824344), [icdar2017](https://doi.org/10.5281/zenodo.18824428) and [overproof](https://doi.org/10.5281/zenodo.18824299).
 

@@ -21,4 +21,4 @@ and `primary_dataset_license`. Language codes are ISO 639-1. Finnish is not in t
 | pl | PL1 | IMPACT, National Library of Poland | CC BY |
 | sk | SL1 | IMPACT, Slovak National Library | CC BY-NC |
 
-To bring a language back: `mv data/v0.95/other-languages/icdar2019/<lang> data/v1.0/icdar2019/`.
+To bring a language back: `mv data/real/v0.95/other-languages/icdar2019/<lang> data/real/v1.0/icdar2019/`.

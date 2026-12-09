@@ -26,7 +26,7 @@ The OCR text is identical in all versions. Only the reference changes.
 
 ## From v1.0 to v1.1
 
-The references are revised by an LLM and rules (no human review yet), in 3,105 of 4,808 units: typos in the reference, missing or extra spaces, case, accents, punctuation, and words left split by a hyphen or by `¬` at the end of a line. The details, the steps and the counts per collection are in [`../v1.1/README.md`](../v1.1/README.md), and the edits in `../../corrections/`. Use `v1.1` for **training**. Scores against it are not comparable with the participants' scores.
+The references are revised by an LLM and rules (no human review yet), in 3,105 of 4,808 units: typos in the reference, missing or extra spaces, case, accents, punctuation, and words left split by a hyphen or by `¬` at the end of a line. The details, the steps and the counts per collection are in [`../v1.1/README.md`](../v1.1/README.md), and the edits in `../../../corrections/`. Use `v1.1` for **training**. Scores against it are not comparable with the participants' scores.
 
 ## From v1.1 to v1.2 (this version)
 
@@ -48,7 +48,7 @@ The change is in the references of three collections. The references of `icdar20
    These rules change the hyphen handling in 46 of the 320 snippet units with respect to `v1.1`; in the others only the line breaks differ.
 3. **Special hyphens joined (`icdar2019`).** 335 hyphens of the type U+2010 and U+2011 (a hyphen with no line break, followed by a space, left over from the line layout of the source) are removed and the two parts joined, in 113 units (9 in `icdar2019` EN test, 38 in EN train, 16 in FR test, 50 in FR train). The official references keep these splits (`kinswo‑ man`), so a system that joins the word is counted as wrong against them; the official references are not changed.
 
-The edits are in `../../corrections/v1.2-llm-rules_ref-corrections.json` (the `v1.1` revision with the new rules on top; its field `base` is `v1.0`). The script is `viewers/rule_correct_refs.py` with the new options `--strict-snippets` and `--version`; the files are built with `viewers/apply_ref_corrections.py` as for `v1.1`. Units whose document id is shared by two units (three units in `overproof` train) are left as they are, because edits are stored by id.
+The edits are in `../../../corrections/v1.2-llm-rules_ref-corrections.json` (the `v1.1` revision with the new rules on top; its field `base` is `v1.0`). The script is `viewers/rule_correct_refs.py` with the new options `--strict-snippets` and `--version`; the files are built with `viewers/apply_ref_corrections.py` as for `v1.1`. Units whose document id is shared by two units (three units in `overproof` train) are left as they are, because edits are stored by id.
 
 ## Use
 
